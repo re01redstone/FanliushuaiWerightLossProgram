@@ -10,6 +10,7 @@ public class Shop {
         allItems.add(new Item("健身房会员卡",300,"免费去健身房"));
         allItems.add(new Item("无糖可乐",25,"信心+10",true));
         allItems.add(new Item("体重秤",100,"显示每日体重"));
+        allItems.add(new Item("手表",50,"显示当前时间"));
         effect=false;
     }
     public boolean getEffect() {
@@ -107,10 +108,8 @@ public class Shop {
                 list.add(p.items.get(idx));
             }
         }
-        for(int idx=0;idx<p.items.size();idx++){
-            if(p.items.get(idx).getConsume()){
-                System.out.println(idx+1+"\t"+list.get(idx).getName()+"\t"+list.get(idx).getInstruction());
-            }
+        for(int idx=0;idx<list.size();idx++){
+            System.out.println(idx+1+"\t"+list.get(idx).getName()+"\t"+list.get(idx).getInstruction());
         }
         System.out.println("0.返回");
         int res=sc.nextInt();

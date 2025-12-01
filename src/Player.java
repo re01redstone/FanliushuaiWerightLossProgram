@@ -15,7 +15,7 @@ public class Player {
         items=new ArrayList<>();
     }
     Player(){
-        money=1<<20;
+        money=10000;
         weight=100.0;
         confidence=100;
         items=new ArrayList<>();
@@ -39,22 +39,30 @@ public class Player {
         weight+=w;
     }
     private int basketball(){
+        if(confidence<50){
+            System.out.println("信心太低了,你懒得打篮球");
+            return 0;
+        }
         System.out.println("打篮球ing");
-        weight*=0.98;
+        weight*=0.99;
         System.out.println("打完篮球了,体重--");
         return 1;
     }
     private int running(){
+        if(confidence<80){
+            System.out.println("信心太低了,你懒得跑步");
+            return 0;
+        }
         System.out.println("跑步ing");
-        weight*=0.95;
-        confidence*=0.95;
+        weight*=0.98;
+        confidence-=5;
         System.out.println("跑完步了,体重--,信心--");
         return 1;
     }
     private int eating(){
         System.out.println("吃饭ing");
-        weight*=1.05;
-        confidence*=1.05;
+        weight*=1.02;
+        confidence*=1.08;
         money-=25;
         System.out.println("吃完饭了,体重++,信心++,金钱-25");
         return 1;
@@ -71,10 +79,10 @@ public class Player {
                 throw new RuntimeException(e);
             }
         }
-
+        System.out.print("讲完了,");
         if(Math.random()<0.5){
-            confidence*=1.08;
-            System.out.print("讲完了,信心++,");
+            confidence+=5;
+            System.out.print("信心++,");
         }
         money+=100;
         System.out.println("金钱+100");
@@ -91,7 +99,7 @@ public class Player {
             }
         }
         System.out.println("健身ing");
-        weight*=0.9;
+        weight*=0.95;
         System.out.println("健身完了,体重--");
         return 3;
     }

@@ -40,8 +40,8 @@ public class Game {
         }
         System.out.println("===结算===");
         System.out.println("累计减少体重" + dweight);
-        System.out.println("累计减少体重" + dmoney);
-        System.out.println("累计减少体重" + dconfidence);
+        System.out.println("累计赚取金钱" + dmoney);
+        System.out.println("累计增加信心" + dconfidence);
     }
     public void run(){
         System.out.println("===第"+days+"天===");
@@ -52,7 +52,9 @@ public class Game {
         double beginWeight=player.getWeight();
         Scanner sc=new Scanner(System.in);
         while(phase>0){
-            System.out.println(phase);
+            if(Item.hasItem(player.items,"手表")){
+                System.out.println("当前时段:"+(3-phase)+"/3");
+            }
             System.out.println("当前金钱:"+player.getMoney());
             System.out.println("当前信心:"+player.getConfidence());
             System.out.println("时间还早,你要干什么");
@@ -65,7 +67,7 @@ public class Game {
                 int tmpMoney=player.getMoney();
                 int tmpConfidence=player.getConfidence();
                 phase-=player.doing(phase);
-                dweight+=Math.max(0.0,player.getWeight()-tmpWeight);
+                dweight+=Math.max(0.0,tmpWeight-player.getWeight());
                 dmoney+=Math.max(0,player.getMoney()-tmpMoney);
                 dconfidence+=Math.max(0,player.getConfidence()-tmpConfidence);
             }else if(res==3){
@@ -82,10 +84,10 @@ public class Game {
         }
         shop.refresh();
         days++;
-        if(days<=time){
-            run();
-        }else if(goal>=player.getWeight()){
+        if(goal>=player.getWeight()){
             ending(true);
+        }else if(days<=time){
+            run();
         }else{
             ending(false);
         }
@@ -119,6 +121,3 @@ public class Game {
 
     }
 }
-// to do
-// 加个时钟道具
-// 加个特殊事件:王多鱼减脂险
